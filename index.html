@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do Grid</title>
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:wght@400;500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Ícones -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/canvas.css">
+</head>
+<body>
+    <header class="main-header">
+        <h1 class="site-title">To-Do Grid</h1>
+    </header>
+
+    <button class="info-btn" id="info-btn" aria-label="Abrir Informações">i</button>
+
+    <main>
+        <div id="canvas-container">
+            <div id="canvas"></div>
+        </div>
+    </main>
+
+    <div class="stats-card" id="stats-card">
+        <div class="stat-item">
+            <span id="tasks-completed-stat">0 / 0</span>
+            <label>Concluídas</label>
+        </div>
+        <div class="stat-item">
+            <span id="time-remaining-stat">0 min</span>
+            <label>Tempo Restante</label>
+        </div>
+        <div class="stat-item countdown-stat">
+            <span id="countdown-stat">--:--</span>
+            <label>Para <span id="countdown-target-display">21:00</span></label>
+            <button id="countdown-settings-btn" class="icon-btn" aria-label="Definir horário alvo">
+                <i data-feather="settings" class="feather-sm"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- NOVO: Widget Pomodoro -->
+    <div class="pomodoro-widget" id="pomodoro-widget">
+        <span class="pomodoro-time">25:00</span>
+        <div class="pomodoro-controls">
+            <button class="pomodoro-btn" id="pomodoro-play-pause-btn" aria-label="Iniciar/Pausar">
+                <i data-feather="play"></i>
+            </button>
+            <button class="pomodoro-btn" id="pomodoro-stop-btn" aria-label="Parar">
+                <i data-feather="square"></i>
+            </button>
+        </div>
+    </div>
+
+    <button class="settings-btn" id="open-settings-btn" aria-label="Abrir Configurações">
+        <i data-feather="settings"></i>
+    </button>
+
+    <!-- Popup de Configurações -->
+    <div class="popup-overlay" id="settings-popup-overlay">
+        <div class="popup-window">
+            <button class="close-popup-btn" id="close-settings-btn" aria-label="Fechar">X</button>
+            <div class="popup-content">
+                <aside class="popup-sidebar">
+                    <nav id="settings-nav">
+                        <ul>
+                            <li><a href="#appearance" class="active">Aparência</a></li>
+                            <li><a href="#sections">Seções</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+                <main class="popup-main">
+                    <section id="appearance" class="settings-section active">
+                        <h2>Aparência</h2>
+                        <div class="form-group">
+                            <label for="background-url">URL da Imagem de Fundo</label>
+                            <input type="text" id="background-url" placeholder="Cole a URL da imagem aqui...">
+                            <div class="button-group">
+                                <button id="apply-background-btn">Aplicar</button>
+                                <button id="remove-background-btn" class="secondary">Remover</button>
+                            </div>
+                        </div>
+                        <div class="form-group toggle-group">
+                            <label for="grid-toggle">Exibir Malha</label>
+                            <label class="switch"><input type="checkbox" id="grid-toggle"><span class="slider round"></span></label>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-opacity-slider">Opacidade dos Cards</label>
+                            <input type="range" id="card-opacity-slider" min="0.1" max="1" step="0.05">
+                        </div>
+                        <div class="form-group">
+                            <label for="card-color-picker">Cor dos Cards</label>
+                            <input type="color" id="card-color-picker" value="#2c2c2c">
+                        </div>
+                    </section>
+                    <section id="sections" class="settings-section">
+                        <h2>Seções Visíveis</h2>
+                        <div class="form-group toggle-group">
+                            <label for="info-toggle">Botão de Informações</label>
+                            <label class="switch"><input type="checkbox" id="info-toggle" checked><span class="slider round"></span></label>
+                        </div>
+                        <div class="form-group toggle-group">
+                            <label for="stats-toggle">Card de Estatísticas</label>
+                            <label class="switch"><input type="checkbox" id="stats-toggle" checked><span class="slider round"></span></label>
+                        </div>
+                         <div class="form-group toggle-group">
+                            <label for="pomodoro-toggle">Widget Pomodoro</label>
+                            <label class="switch"><input type="checkbox" id="pomodoro-toggle" checked><span class="slider round"></span></label>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Outros Popups -->
+    <div class="popup-overlay" id="task-popup-overlay"><div class="popup-window task-popup"></div></div>
+    <div class="popup-overlay" id="info-popup-overlay">
+        <div class="popup-window info-popup">
+            <button class="close-popup-btn" id="close-info-popup-btn" aria-label="Fechar">X</button>
+            <h2>Sobre o To-Do Grid</h2>
+            <p>
+                <b>To-Do Grid</b> é um quadro de tarefas infinito, projetado para ajudar você a organizar suas ideias e estudos de forma visual e flexível. Crie, arraste e gerencie suas metas em um espaço sem limites, personalizando a aparência para criar seu ambiente de foco ideal.
+                <br><br>
+                Este projeto é um organismo vivo, evoluindo com novas funcionalidades para se tornar a ferramenta definitiva de produtividade visual.
+            </p>
+            <div class="info-footer">
+                <span>Autor: Seu Nome</span>
+                <a href="https://github.com/seu-usuario/seu-repositorio" target="_blank">Ver no GitHub</a>
+            </div>
+        </div>
+    </div>
+    <div class="popup-overlay" id="countdown-settings-overlay">
+        <div class="popup-window countdown-popup">
+            <h3>Definir Horário Alvo</h3>
+            <div class="form-group">
+                <label for="countdown-time-input">Horário</label>
+                <input type="time" id="countdown-time-input">
+            </div>
+            <div class="button-group">
+                <button id="save-countdown-btn">Salvar</button>
+                <button id="cancel-countdown-btn" class="secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>feather.replace()</script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/settings.js"></script>
+    <script src="assets/js/canvas.js"></script>
+    <script src="assets/js/tasks.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do Grid</title>
+    <!-- Fontes Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Arquivos CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/canvas.css">
+</head>
+<body>
+    <header class="main-header">
+        <h1 class="site-title">To-Do Grid</h1>
+    </header>
+
+    <main>
+        <div id="canvas-container">
+            <div id="canvas">
+                <!-- As tarefas serão adicionadas aqui via JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <button class="settings-btn" id="open-settings-btn" aria-label="Abrir Configurações">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+    </button>
+
+    <!-- Janela Popup de Configurações -->
+    <div class="popup-overlay" id="settings-popup-overlay">
+        <div class="popup-window">
+            <button class="close-popup-btn" id="close-settings-btn" aria-label="Fechar Configurações">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="popup-content">
+                <aside class="popup-sidebar">
+                    <nav>
+                        <ul>
+                            <li><a href="#appearance" class="active">Aparência</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+                <main class="popup-main">
+                    <section id="appearance">
+                        <h2>Aparência</h2>
+                        <div class="form-group">
+                            <label for="background-url">URL da Imagem de Fundo</label>
+                            <input type="text" id="background-url" placeholder="Cole a URL da imagem aqui...">
+                            <button id="apply-background-btn">Aplicar</button>
+                            <button id="remove-background-btn">Remover</button>
+                        </div>
+                        <div class="form-group toggle-group">
+                            <label for="grid-toggle">Exibir Malha</label>
+                            <label class="switch">
+                                <input type="checkbox" id="grid-toggle">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Janela Popup da Tarefa -->
+    <div class="popup-overlay" id="task-popup-overlay">
+        <div class="popup-window task-popup">
+             <!-- O conteúdo será injetado pelo JavaScript -->
+        </div>
+    </div>
+    
+    <!-- NOVA JANELA DE CONFIRMAÇÃO -->
+    <div class="popup-overlay" id="confirm-popup-overlay">
+        <div class="popup-window confirm-popup">
+            <h3 id="confirm-title">Confirmar Ação</h3>
+            <p id="confirm-message">Você tem certeza?</p>
+            <div class="confirm-buttons">
+                <button id="confirm-btn-yes" class="confirm-yes">Sim</button>
+                <button id="confirm-btn-no" class="confirm-no">Não</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/settings.js"></script>
+    <script src="assets/js/canvas.js"></script>
+    <script src="assets/js/tasks.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

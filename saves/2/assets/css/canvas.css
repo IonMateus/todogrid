@@ -1,0 +1,152 @@
+/* Container do Canvas */
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    cursor: grab;
+}
+
+#canvas-container:active {
+    cursor: grabbing;
+}
+
+/* Canvas/Malha */
+#canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: transparent; 
+    transform-origin: 0 0;
+    /* MUDANÇA: Transição removida para arraste instantâneo */
+}
+
+/* Estilo da malha infinita */
+#canvas.grid-enabled {
+    /* MUDANÇA: Cor mais visível */
+    --grid-color: rgba(255, 255, 255, 0.15);
+    --grid-size: 50px; /* Tamanho base */
+    background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+    /* background-size e background-position são controlados via JS */
+}
+
+/* Card de Tarefa */
+.task-card {
+    position: absolute;
+    width: 250px;
+    /* MUDANÇA: Altura mínima removida para ser responsiva */
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: box-shadow 0.3s, transform 0.2s;
+    user-select: none;
+}
+
+.task-card::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #555;
+}
+.task-card[data-difficulty="baixa"]::before { background-color: #2ecc71; }
+.task-card[data-difficulty="media"]::before { background-color: #f1c40f; }
+.task-card[data-difficulty="alta"]::before { background-color: #e74c3c; }
+
+
+.task-card:hover {
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
+    transform: translateY(-3px);
+}
+
+.task-card.completed {
+    background: rgba(18, 160, 18, 0.2);
+    border-color: rgba(46, 204, 113, 0.4);
+    opacity: 0.7;
+}
+.task-card.completed .task-title {
+    text-decoration: line-through;
+}
+
+.task-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    word-wrap: break-word;
+    padding-right: 20px;
+}
+
+.task-description {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: #ccc;
+    flex-grow: 1;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+    white-space: pre-wrap; /* Mantém quebras de linha da descrição */
+}
+
+.task-time {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: #aaa;
+    text-align: right;
+    margin-top: auto; /* Empurra o tempo para o fundo se houver espaço */
+}
+
+
+/* ... Outros estilos ... */
+
+:root {
+    /* ... outras variáveis ... */
+    --card-opacity: 0.12; /* Variável para a opacidade */
+}
+
+/* Card de Tarefa */
+.task-card {
+    /* ... outros estilos ... */
+    background: rgba(255, 255, 255, var(--card-opacity));
+    border: 1px solid rgba(255, 255, 255, calc(var(--card-opacity) * 1.5));
+    transition: box-shadow 0.3s, transform 0.2s, background 0.3s, border-color 0.3s;
+}
+
+.task-card.completed {
+    background: rgba(18, 160, 18, calc(var(--card-opacity) * 1.5));
+    border-color: rgba(46, 204, 113, calc(var(--card-opacity) * 2.5));
+    opacity: 0.8;
+}
+
+/* Estilos do conteúdo do card */
+.task-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif; /* Fonte homogênea, sem serifa */
+    color: #FFF;
+    margin-bottom: 5px;
+}
+.task-description {
+    color: #ddd;
+    font-size: 0.95rem;
+}
+.task-time {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--primary-color);
+    margin-top: 10px;
+}
