@@ -89,12 +89,18 @@ class UIManager {
     updateStatistics(tasks) {
         const totalTasks = tasks.length;
         const completedTasks = tasks.filter(task => task.completed).length;
+        
+        // Calcula o tempo restante considerando o tempo já gasto
         const remainingTime = tasks
             .filter(task => !task.completed)
-            .reduce((sum, task) => sum + (parseInt(task.time, 10) || 0), 0);
+            .reduce((sum, task) => {
+                const timeSpentMinutes = (task.timeSpent || 0) / 60;
+                const remainingMinutes = Math.max(0, task.time - timeSpentMinutes);
+                return sum + remainingMinutes;
+            }, 0);
 
         this.tasksCompletedStat.textContent = `${completedTasks} / ${totalTasks}`;
-        this.timeRemainingStat.textContent = this.formatTime(remainingTime);
+        this.timeRemainingStat.textContent = this.formatTime(Math.round(remainingTime));
     }
 
     formatTime(minutes) {
